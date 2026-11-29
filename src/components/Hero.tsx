@@ -182,15 +182,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
 
               {/* Card Container */}
-              <div className="relative aspect-[4/3] sm:aspect-[1/1] max-h-[500px]">
-                {visualView === 'photo' ? (
+              {visualView === 'photo' ? (
+                <div className="relative">
                   <Photo3DCard />
-                ) : (
+                </div>
+              ) : (
+                <div className="relative aspect-[4/3] sm:aspect-[1/1] max-h-[500px]">
                   <div className="relative h-full w-full overflow-hidden rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white/50 dark:bg-slate-900/50 shadow-2xl backdrop-blur-xl">
                     <Hero3DCanvas defaultMode="lakehouse" interactive={true} />
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Floating KPI Badges around image */}
               <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
